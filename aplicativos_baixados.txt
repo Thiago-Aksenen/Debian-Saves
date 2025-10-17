@@ -1,0 +1,7 @@
+terminal - kitty
+launcher - rofi
+wallpaper - nitrogen
+transparencia - picom
+navegador - firefox
+gerenciador de arquivo - nemo 
+print - flameshot

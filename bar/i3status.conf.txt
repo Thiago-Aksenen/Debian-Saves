@@ -1,0 +1,54 @@
+# Configurações i3Status
+
+general {
+    colors = true
+    interval = 5
+}
+
+# Define a ordem dos blocos na barra de status
+order += "ethernet _first_"
+order += "disk /"
+order += "volume master"
+order += "cpu_usage"
+order += "cpu_temperature 0"
+order += "tztime local"
+
+# --- Seção de Configuração dos Blocos ---
+
+ethernet _first_{
+       format_up = "E:(%speed)"
+       format_down = "E: down"
+}
+
+
+# Monitoramento do Disco 
+disk "/" {
+    format = "DISCO: %avail" 
+    prefix_type = custom
+    low_threshold = 20
+    threshold_type = percentage_avail
+}
+
+# Controle de Volume
+volume master {
+    format = "Vol: %volume" 
+    format_muted = "Vol: Silenciado"
+    device = "default"
+    mixer = "Master"
+    mixer_idx = 0
+}
+
+# Uso da CPU
+cpu_usage {
+    format = "CPU: %usage"
+}
+
+# Temperatura da CPU
+cpu_temperature 0 {
+    format = "Temp: %degrees°C"
+}
+
+# Relógio e Data
+tztime local {
+    format = "%A %e.%B | %H:%M:%S"
+}
